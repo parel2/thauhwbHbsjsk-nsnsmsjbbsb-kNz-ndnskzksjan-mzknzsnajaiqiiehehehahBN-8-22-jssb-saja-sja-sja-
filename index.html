@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Komang Parel - Portfolio & Autobiografi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #4a5568 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.9);
+            margin: 0 auto 2rem;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: transform 0.6s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .profile-img:hover::before {
+            transform: rotate(45deg) translate(50%, 50%);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 400;
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-item span:first-child {
+            font-size: 1.2rem;
+        }
+
+        /* Slide Navigation System */
+        .slide-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 2rem 0;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .slide-container {
+                margin: 1rem 0;
+                border-radius: 15px;
+            }
+        }
+
+        .slide-nav {
+            background: rgba(26, 32, 44, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .slide-nav {
+                padding: 0.8rem 0;
+            }
+        }
+
+        .slide-nav-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .slide-nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 0.5rem;
+            }
+        }
+
+        .slide-nav-item {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .slide-nav-item {
+                padding: 0.7rem 1rem;
+                font-size: 0.85rem;
+                border-radius: 15px;
+                min-width: 80px;
+                text-align: center;
+            }
+        }
+
+        .slide-nav-item:hover, .slide-nav-item.active {
+            background: rgba(102, 126, 234, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .slide-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .slide-controls {
+                gap: 0.8rem;
+            }
+        }
+
+        .slide-btn {
+            background: rgba(102, 126, 234, 0.8);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .slide-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+        }
+
+        .slide-btn:hover {
+            background: rgba(102, 126, 234, 1);
+            transform: scale(1.1);
+        }
+
+        .slide-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-indicator {
+            color: white;
+            font-weight: 600;
+            min-width: 80px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .slide-indicator {
+                min-width: 70px;
+                font-size: 0.85rem;
+            }
+        }
+
+        .slides {
+            position: relative;
+            min-height: auto;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .slides {
+                min-height: auto;
+            }
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            padding: 3rem;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            letter-spacing: -0.02em;
+        }
+
+        @media (max-width: 768px) {
+            .slide-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-title {
+                font-size: 1.7rem;
+                margin-bottom: 1.2rem;
+            }
+        }
+
+        .slide-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .slide-content {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .slide-content {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-content {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+        }
+
+        .slide-content h3 {
+            color: #1a202c;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .slide-content h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+        }
+
+        .slide-content h4 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+
+        .slide-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .slide-content ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+
+        .slide-content li::marker {
+            color: #667eea;
+        }
+
+        .timeline-item {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item {
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timeline-item {
+                padding: 1rem;
+                margin-bottom: 1rem;
+                border-radius: 10px;
+            }
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 0.95rem;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .quote-box {
+                padding: 1.5rem;
+                border-radius: 15px;
+                font-size: 1.1rem;
+                margin: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quote-box {
+                padding: 1.2rem;
+                border-radius: 12px;
+                font-size: 1rem;
+                margin: 1.2rem 0;
+            }
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            opacity: 0.3;
+        }
+
+        .quote-box::after {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            bottom: 1rem;
+            right: 2rem;
+            opacity: 0.3;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.2rem;
+                margin: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .skill-card {
+                padding: 1.2rem;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skill-card {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .achievement-list {
+            background: rgba(102, 126, 234, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .achievement-list {
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin: 1.2rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .achievement-list {
+                padding: 1.2rem;
+                border-radius: 10px;
+                margin: 1rem 0;
+            }
+        }
+
+        .achievement-list h4 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-list ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .achievement-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .achievement-list li::before {
+            content: "🏆";
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid-footer" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M 15 0 L 0 0 0 15" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid-footer)"/></svg>');
+        }
+
+        footer p {
+            position: relative;
+            z-index: 2;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* Mobile Slide Navigation Improvements */
+        .nav-desktop {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .nav-mobile {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-desktop {
+                display: none;
+            }
+            
+            .nav-mobile {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.5rem;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            .nav-mobile .slide-nav-item {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.75rem;
+                text-align: center;
+                border-radius: 12px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-mobile {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.4rem;
+            }
+            
+            .nav-mobile .slide-nav-item {
+                padding: 0.6rem 0.4rem;
+                font-size: 0.7rem;
+                min-height: 44px;
+            }
+        }
+
+        /* General Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                padding: 0.6rem 1.5rem;
+            }
+
+            .slide-title {
+                font-size: 1.6rem;
+            }
+
+            .slide {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgm1e79FamuU9PNb6gnNRRphzVWUMhHvQfOOs6_U1Nro-9mGp9oV5M_Ekw613KC9Yr_S8o8wQHvjvi7A8UhDAJ6Tu18Jftp6hXRYjxZe4vkWnomI7E4Z5eLt548qO9MDduILEJlELeArDlgBmZBw9z3D1kvFvjbLpGsmKrKYv_YXfLS1NeQZIDt84KiE4Y/s1600/IMG_20250710_232449_467.webp" alt="I Komang Parel" class="profile-img">
+                <h1>I KOMANG PAREL</h1>
+                <p class="subtitle">for(int Waktu = 100; Waktu >= 0; Waktu--)</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>🎓</span>
+                        <span>SMA Negeri 2 Amlapura</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🏫</span>
+                        <span>Kelas XII.5</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🎯</span>
+                        <span>Mahasiswa PGSD Undiksha</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="slide-container">
+                <div class="slide-nav">
+                    <div class="slide-nav-container">
+                        <div class="slide-controls">
+                            <button class="slide-btn" id="prevBtn">‹</button>
+                            <div class="slide-indicator">
+                                <span id="currentSlide">1</span> / <span id="totalSlides">12</span>
+                            </div>
+                            <button class="slide-btn" id="nextBtn">›</button>
+                        </div>
+                        <div class="nav-desktop">
+                            <div class="slide-nav-item active" data-slide="0">Profil</div>
+                            <div class="slide-nav-item" data-slide="1">Pendidikan</div>
+                            <div class="slide-nav-item" data-slide="2">Prestasi</div>
+                            <div class="slide-nav-item" data-slide="3">Minat</div>
+                            <div class="slide-nav-item" data-slide="4">Organisasi</div>
+                            <div class="slide-nav-item" data-slide="5">Proyek</div>
+                            <div class="slide-nav-item" data-slide="6">Lomba</div>
+                            <div class="slide-nav-item" data-slide="7">Kerja</div>
+                            <div class="slide-nav-item" data-slide="8">Skill</div>
+                            <div class="slide-nav-item" data-slide="9">Filosofi</div>
+                            <div class="slide-nav-item" data-slide="10">Kepribadian</div>
+                            <div class="slide-nav-item" data-slide="11">Masa Depan</div>
+                        </div>
+                        <div class="nav-mobile">
+                            <div class="slide-nav-item active" data-slide="0">Profil</div>
+                            <div class="slide-nav-item" data-slide="1">Pendidikan</div>
+                            <div class="slide-nav-item" data-slide="2">Prestasi</div>
+                            <div class="slide-nav-item" data-slide="3">Minat</div>
+                            <div class="slide-nav-item" data-slide="4">Organisasi</div>
+                            <div class="slide-nav-item" data-slide="5">Proyek</div>
+                            <div class="slide-nav-item" data-slide="6">Lomba</div>
+                            <div class="slide-nav-item" data-slide="7">Kerja</div>
+                            <div class="slide-nav-item" data-slide="8">Skill</div>
+                            <div class="slide-nav-item" data-slide="9">Filosofi</div>
+                            <div class="slide-nav-item" data-slide="10">Kepribadian</div>
+                            <div class="slide-nav-item" data-slide="11">Masa Depan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slides">
+                    <!-- Slide 1: Profil Ringkas -->
+                    <div class="slide active">
+                        <h2 class="slide-title">Profil Ringkas</h2>
+                        <div class="slide-content">
+                            <p>Nama saya <strong>I Komang Parel</strong>, siswa SMA Negeri 2 Amlapura kelas XII.5, absen 11. Sehari-hari saya aktif di organisasi PKS (Patroli Keamanan Sekolah) dan Pramuka (jenjang Bantara), serta tergabung dalam Teater Galang Kangin pada seksi properti. Di luar organisasi, saya tekun mengasah minat pada teknologi rekayasa dan informatika, terutama dunia microcontroller seperti Arduino, ESP32/ESP8266, dan Wemos, yang selama ini menjadi pintu saya untuk belajar pemrograman, elektronika dasar, dan Internet of Things (IoT).</p>
+
+                            <div class="quote-box">
+                                <p>for(int Waktu = 100; Waktu >= 0; Waktu--)</p>
+                            </div>
+
+                            <p>Bagi saya, baris kode ini sederhana tapi kuat: hidup itu seperti loop yang berjalan sekali lewat setiap langkah yang kita ambil mengurangi sisa waktu (Waktu--), mendekatkan kita pada nol. Karena itu, saya memilih bertindak, belajar, dan mencoba, daripada menunggu "nanti" yang tidak pasti. Sikap ini menempa saya untuk disiplin, menyelesaikan yang dimulai, dan bertanggung jawab pada hasil.</p>
+
+                            <p>Dalam hal kepribadian, saya tidak menutup mata pada sisi yang perlu dibenahi. Saya keras kepala dan kadang egois dua hal yang saya kelola dengan belajar lebih banyak mendengar dan memberi ruang bagi pendapat orang lain. Di sisi lain, saya punya kebiasaan mudah memaafkan dan mudah melupakan hal-hal buruk yang memang tidak perlu dipegang lama; saya percaya manusia tumbuh bukan dari dendam, melainkan dari proses memperbaiki diri dan memantaskan diri.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Riwayat Pendidikan -->
+                    <div class="slide">
+                        <h2 class="slide-title">Riwayat Pendidikan</h2>
+                        <div class="slide-content">
+                            <p>Perjalanan sekolah saya membentuk fondasi nilai dan cara saya bekerja. Saya memulai pendidikan formal dengan membangun dasar-dasar disiplin belajar, kebiasaan mengerjakan tugas tepat waktu, dan membangun rasa percaya diri lewat pencapaian akademik.</p>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">2014–2020</div>
+                                <h4>SD Negeri 1 Seraya Timur</h4>
+                                <p>Di fase ini saya belajar dasar-dasar disiplin belajar, kebiasaan mengerjakan tugas tepat waktu, dan membangun rasa percaya diri lewat pencapaian akademik.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">2020–2023</div>
+                                <h4>SMP Negeri 6 Amlapura</h4>
+                                <p>Periode penting di mana saya semakin aktif berorganisasi dan menemukan ritme belajar yang cocok serta berani mengambil tanggung jawab publik sebagai Ketua OSIS.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-date">2023–sekarang</div>
+                                <h4>SMA Negeri 2 Amlapura (Kelas XII.5)</h4>
+                                <p>Memperdalam minat pada MIPA dan membiasakan diri berpikir terstruktur, analitis, dan berbasis logika.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Prestasi Akademik -->
+                    <div class="slide">
+                        <h2 class="slide-title">Prestasi Akademik</h2>
+                        <div class="slide-content">
+                            <h3>Prestasi Sekolah Dasar</h3>
+                            <div class="achievement-list">
+                                <ul>
+                                    <li>Juara 1 kelas secara konsisten (kelas 3–6)</li>
+                                    <li>Juara Umum 2 (kelas 3–4)</li>
+                                    <li>Juara Umum 1 (kelas 5–6)</li>
+                                </ul>
+                            </div>
+
+                            <h3>Prestasi Sekolah Menengah Pertama</h3>
+                            <div class="achievement-list">
+                                <ul>
+                                    <li>Juara 3 kelas pada semester 1 kelas 7</li>
+                                    <li>Juara 1 kelas dan umum dari semester 2 kelas 7 hingga semester 5 kelas 9</li>
+                                    <li>Nilai tertinggi pada kelas 9 semester 2</li>
+                                    <li>Ketua OSIS  pengalaman yang mengasah kepemimpinan, komunikasi, dan kemampuan mengambil keputusan</li>
+                                </ul>
+                            </div>
+
+                            <p>Prestasi akademik ini tidak hanya soal angka, tetapi juga membentuk karakter disiplin, konsistensi, dan tanggung jawab yang saya bawa hingga sekarang.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Minat dan Hobi -->
+                    <div class="slide">
+                        <h2 class="slide-title">Minat dan Hobi</h2>
+                        <div class="slide-content">
+                            <h3>Microcontroller & IoT</h3>
+                            <p>Microcontroller & IoT adalah hobi yang paling menyita perhatian saya—bukan hanya karena seru, tetapi juga karena terasa "real": kita merancang, menyolder, mengunggah kode, melihat LED menyala, sensor merespons, dan perangkat berkomunikasi. Saya menyukai Arduino, ESP32/ESP8266, dan Wemos karena ekosistemnya luas, dokumentasinya kaya, dan komunitasnya suportif. Dari sini saya belajar C/C++, dasar elektronika, protokol komunikasi, dan desain sistem.</p>
+
+                            <h3>Gaming & Strategy</h3>
+                            <p>Selain itu, saya menikmati game. Bagi sebagian orang, game hanyalah hiburan; bagi saya, game juga melatih strategi, reaksi, dan pengambilan keputusan dalam tekanan waktu. Saya belajar resource management, timing, dan pentingnya teamwork konsep yang ternyata relevan saat merancang proyek teknis atau menghadapi lomba.</p>
+
+                            <div class="skills-grid">
+                                <div class="skill-card">
+                                    <h4>🔧 Hardware</h4>
+                                    <p>Arduino, ESP32/ESP8266, Wemos, sensor integration, circuit design</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>💻 Programming</h4>
+                                    <p>C/C++, Arduino IDE, protocol komunikasi, debugging</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>🌐 IoT</h4>
+                                    <p>Internet of Things, data communication, system design</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>🎮 Strategic Thinking</h4>
+                                    <p>Resource management, decision making, teamwork, time management</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Organisasi & Kegiatan Ekstrakurikuler -->
+                    <div class="slide">
+                        <h2 class="slide-title">Organisasi & Kegiatan</h2>
+                        <div class="slide-content">
+                            <p>Saya percaya organisasi adalah "laboratorium" karakter. Karena itu, saya aktif di beberapa wadah:</p>
+
+                            <div class="timeline-item">
+                                <h4>🛡️ PKS (Patroli Keamanan Sekolah)</h4>
+                                <p>Saya menjadi pengurus, belajar koordinasi, komunikasi tegas, dan pengelolaan situasi di lapangan.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>🏕️ Pramuka (Bantara)</h4>
+                                <p>Hingga Bantara; saya terbiasa dengan kemandirian, kedisiplinan, dan kerja sama regu. Pramuka melatih kepekaan pada lingkungan dan tanggung jawab ke sesama.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>🎭 Teater Galang Kangin</h4>
+                                <p>Seksi properti; teater mengasah kreativitas, ketelitian, dan kemampuan "berpikir visual". Mengelola properti bukan hanya soal estetika, tetapi juga soal fungsi dan keamanan pertunjukan.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>💻 KSP Informatika</h4>
+                                <p>Kegiatan "Kesiapan Olimpiade Informatika" yang menuntut logika, ketelitian, dan ketekunan. Di sini saya belajar menyusun strategi belajar yang berkelanjutan memecah materi sulit menjadi target kecil yang bisa diraih.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6: Proyek & Karya Ilmiah -->
+                    <div class="slide">
+                        <h2 class="slide-title">Proyek & Karya Ilmiah</h2>
+                        <div class="slide-content">
+                            <h3>🌐 SORI — Sistem Komunikasi Berbasis LoRa & IoT</h3>
+                            <p>SORI lahir dari kebutuhan komunikasi jarak jauh pada wilayah dengan akses seluler terbatas. LoRa (Long Range) memberikan kompromi ideal: jangkauan jauh dengan konsumsi daya rendah, cocok untuk pesan pendek berbasis teks, koordinat GPS, dan sinyal status.</p>
+                            
+                            <p>Pada SORI, saya memanfaatkan ESP32/ESP8266 sebagai host mikrokontroler, modul LoRa untuk radio link, serta menambahkan elemen IoT agar data dapat dicatat, ditinjau, dan dikembangkan lebih lanjut.</p>
+                            
+                            <p><strong>Tujuan:</strong> Membantu nelayan dan masyarakat pesisir tetap terhubung misalnya mengirim posisi lokasi ketika sinyal seluler hilang, atau menyiarkan alert sederhana.</p>
+
+                            <h3>🌱 HECTIC SAVIOR  Otomatisasi Monitoring & Kontrol Hortikultura</h3>
+                            <p><strong>Judul lengkap:</strong> "HECTIC SAVIOR: Otomatisasi Monitoring dan Kontrol Tanaman Hortikultura berbasis IoT untuk Generasi HECTIC demi Mewujudkan One Person, One Plant."</p>
+                            
+                            <p>Karya ini saya susun untuk Lomba Karya Tulis Ilmiah (LKTI) Mechanical Fair UGM 2025 dan lolos hingga tahap Full Paper. Gagasannya sederhana: merancang sistem monitoring (suhu, kelembapan, kadar air tanah) dan kontrol (penyiraman otomatis, notifikasi) agar pelajar atau keluarga dapat merawat minimal satu tanaman.</p>
+                            
+                            <p><strong>Visi:</strong> One Person, One Plant bukan sekadar slogan; dengan IoT, data membuat perawatan lebih terukur dan konsisten.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 7: Pengalaman Lomba -->
+                    <div class="slide">
+                        <h2 class="slide-title">Pengalaman Lomba & Kompetisi</h2>
+                        <div class="slide-content">
+                            <p>Saya memandang lomba sebagai ruang belajar terstruktur: ada topik, tenggat, aturan, dan ukuran keberhasilan. <em>Not every try wins but every try learns.</em></p>
+
+                            <div class="achievement-list">
+                                <h4>🏆 Prestasi Utama</h4>
+                                <ul>
+                                    <li><strong>OSN Informatika:</strong> Peringkat 3 OSN-K tingkat Kabupaten (2024), Peserta OSN-P (2024), Peserta OSN-K (2025)</li>
+                                    <li><strong>LKTI Mechanical Fair UGM (2025):</strong> Lolos tahap Full Paper dengan HECTIC SAVIOR</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>💻 OSN Informatika</h4>
+                                <p>OSN menuntut pemahaman algoritma, struktur data, dan pemrograman yang efisien. Proses berlatih mengajarkan saya pentingnya problem decomposition, debugging sistematis, dan ketahanan mental menghadapi soal yang tampak "buntu".</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>🔬 OPSI (Olimpiade Penelitian Siswa Indonesia, 2025)</h4>
+                                <p>Mengusung proyek SORI sistem komunikasi dua arah berbasis LoRa & IoT untuk mendukung kebutuhan masyarakat di wilayah terbatas sinyal.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>🎯 Kompetisi Lainnya</h4>
+                                <ul>
+                                    <li>FIKSI (Festival Inovasi dan Kewirausahaan Siswa Indonesia, 2025)</li>
+                                    <li>Infra Competition (2025) — Lomba pengembangan website sekolah</li>
+                                    <li>Invention Part 2 (2025)</li>
+                                    <li>Geothermal Essay Competition (2025)</li>
+                                    <li>Lomba Web Design Universitas Udayana (2024)</li>
+                                    <li>UI/UX Design Universitas Majalengka (2025)</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Pelajaran terpenting:</strong> Bukan tiap usaha langsung berbuah juara, tetapi tiap proyek selalu menambah skill, jaringan, dan wawasan baru. Saya belajar berdamai dengan hasil, tetapi tidak berdamai dengan kualitas proses.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 8: Pengalaman Kerja -->
+                    <div class="slide">
+                        <h2 class="slide-title">Pengalaman Kerja & Proyek Sosial</h2>
+                        <div class="slide-content">
+                            <h3>💼 WeRe Digital Agency  Wirausaha saat Libur Sekolah</h3>
+                            <p>Saat libur sekolah, saya menjalankan WeRe, bisnis kecil yang menawarkan pembuatan website profesional untuk UMKM dengan biaya Rp200.000 per proyek. Target saya sederhana: membuat UMKM lokal di Karangasem terlihat lebih kredibel di mata pelanggan online.</p>
+                            
+                            <div class="achievement-list">
+                                <h4>📊 Hasil WeRe Digital Agency</h4>
+                                <ul>
+                                    <li>Berhasil menggandeng beberapa UMKM lokal</li>
+                                    <li>Keuntungan bersih: <strong>Rp2.100.000</strong></li>
+                                    <li>Memberikan training kepada pemilik usaha untuk update konten sendiri</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Pembelajaran:</strong> Kontak pertama dengan klien, requirement gathering, menyusun timeline kerja, memberi training singkat, hingga mengelola feedback dan revisi. Wirausaha kecil ini membuktikan bahwa kemampuan teknis bila dikawinkan dengan empati bisnis dapat memberi nilai nyata bagi orang lain.</p>
+
+                            <h3>🌊 Proyek Sosial di Pantai Bias Lantang</h3>
+                            <p>Saya terlibat dalam kegiatan pengelolaan hasil tangkapan ikan di Pantai Bias Lantang. Aktivitas ini membuka mata saya pada rantai nilai dari nelayan ke pasar, tantangan penyimpanan & distribusi, serta pentingnya komunikasi antar pelaku di lapangan.</p>
+                            
+                            <p><strong>Koneksi dengan Visi:</strong> Pengalaman ini juga menambatkan visi saya pada proyek SORI: bahwa teknologi semestinya memihak pada kebutuhan warga, bukan sebaliknya.</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 9: Keterampilan -->
+                    <div class="slide">
+                        <h2 class="slide-title">Keterampilan yang Saya Kuasai</h2>
+                        <div class="slide-content">
+                            <h3>🔧 Keterampilan Teknis</h3>
+                            <div class="skills-grid">
+                                <div class="skill-card">
+                                    <h4>Microcontroller & Sistem Tertanam</h4>
+                                    <p>Arduino, ESP32/ESP8266, Wemos; pemrograman C/C++, pengelolaan libraries, dan integrasi modul sensor/komunikasi.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>IoT Dasar</h4>
+                                    <p>Perancangan node sensor, pengiriman data jarak jauh, dan pengelolaan data sederhana.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Jaringan Nirkabel Jarak Jauh</h4>
+                                    <p>Pemanfaatan LoRa untuk komunikasi low-bandwidth dan low-power.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Pengembangan Web Dasar</h4>
+                                    <p>HTML, CSS, JavaScript; landing page UMKM, informasi produk/jasa, dan kontak/whatsapp integration.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>UI/UX Sederhana</h4>
+                                    <p>Wireframe, struktur navigasi, dan prinsip aksesibilitas dasar.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Penulisan Ilmiah</h4>
+                                    <p>Penyusunan latar belakang, rumusan masalah, metodologi, analisis, dan kesimpulan yang terstruktur.</p>
+                                </div>
+                            </div>
+
+                            <h3>🤝 Soft Skills</h3>
+                            <div class="skills-grid">
+                                <div class="skill-card">
+                                    <h4>Komunikasi</h4>
+                                    <p>Menyampaikan ide secara lugas, briefing tim, dan dialog dengan klien.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Manajemen Waktu</h4>
+                                    <p>Membagi porsi antara sekolah, organisasi, latihan lomba, dan proyek pribadi.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Teamwork</h4>
+                                    <p>Bekerja efektif di bawah tenggat, peka terhadap beban rekan, dan menjaga ritme kerja kelompok.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Leadership</h4>
+                                    <p>Pengalaman Ketua OSIS di SMP, pengurus PKS, dan lead kecil di proyek-proyek teknis.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>Problem Solving</h4>
+                                    <p>Tidak panik saat bug muncul; memecah masalah, membuat checklist hipotesis, dan menguji solusi satu per satu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 10: Nilai & Filosofi -->
+                    <div class="slide">
+                        <h2 class="slide-title">Nilai & Filosofi Belajar</h2>
+                        <div class="slide-content">
+                            <div class="quote-box">
+                                <p>for(int Waktu = 100; Waktu >= 0; Waktu--)</p>
+                                <p style="font-size: 1rem; margin-top: 1rem; font-style: normal;">Motto yang mengingatkan saya pada tiga hal utama</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>1️⃣ Setiap hari adalah decrement</h4>
+                                <p>Waktu berkurang, maka kualitas langkah mesti bertambah. Ini mendorong saya menutup hari dengan sesuatu yang nyata: baris kode yang compile, catatan yang rapi, atau wawasan baru hasil membaca.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>2️⃣ Akhir itu pasti</h4>
+                                <p>Justru karena itu, saya berusaha jujur pada proses. Gagal bukan dosa; menyerah pada proses itu yang sayang.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>3️⃣ Optimasi pribadi</h4>
+                                <p>Di pemrograman, kita selalu mencari cara "lebih efisien". Dalam hidup, saya bertanya: apakah cara saya belajar, bekerja, bersosial, sudah efisien? Bila belum, iterasi.</p>
+                            </div>
+
+                            <h3>📚 Prinsip "Belajar Realistik"</h3>
+                            <p>Saya menantang diri pada target yang menantang tapi mungkin. Saat mempersiapkan OSN atau lomba UI/UX, misalnya, saya membagi topik menjadi chunk kecil: struktur data hari ini, greedy besok, graph pekan depan; atau layout hari ini, prototipe alur besok, usability test akhir pekan. Cara ini membuat tujuan besar terasa terjangkau.</p>
+
+                            <h3>⏰ Cara Kerja & Disiplin Harian</h3>
+                            <ul>
+                                <li><strong>Perencanaan mingguan:</strong> menetapkan milestone (bab latihan, module proyek IoT, atau mockup desain)</li>
+                                <li><strong>To-do harian:</strong> maksimal 3 prioritas supaya realistis dan trackable</li>
+                                <li><strong>Blok fokus:</strong> timer 25–40 menit; single tasking; catat bug/ide agar tidak mengganggu fokus</li>
+                                <li><strong>Review malam:</strong> apa yang selesai, apa yang belum, dan kenapa</li>
+                                <li><strong>Buffer:</strong> jadwal organisasi, latihan teater, dan downtime untuk gaming supaya kepala tetap segar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Slide 11: Refleksi Kepribadian -->
+                    <div class="slide">
+                        <h2 class="slide-title">Refleksi Kepribadian</h2>
+                        <div class="slide-content">
+                            <h3>🔍 Introspeksi Diri</h3>
+                            <p>Saya menyebut diri keras kepala dan egois karena saya mengenali kecenderungan ingin mendorong ide sendiri jalan duluan. Namun organisasi PKS, Pramuka, Teater mendidik saya bahwa hasil terbaik lahir dari negosiasi dan empati. Saya belajar menahan diri, memberi ruang brainstorming, dan membiarkan ide diuji oleh kebutuhan tim.</p>
+
+                            <h3>💫 Kekuatan yang Saya Syukuri</h3>
+                            <p>Adapun mudah memaafkan dan mudah melupakan yang buruk adalah dua kebiasaan yang saya syukuri. Di kompetisi, kritik kadang tajam; di proyek, bug bisa menguras emosi. Kemampuan "let it go" membuat saya cepat kembali produktif. Saya pun berusaha konsisten: bila salah, akui; bila kalah, evaluasi; bila berhasil, jangan jumawa karena loop Waktu-- belum usai.</p>
+
+                            <h3>🤝 Pelajaran dari Kolaborasi</h3>
+                            <p>Saya belajar bahwa proyek baik jarang lahir sendirian. Di KSP Informatika, saya berbagi teknik debugging dan template latihan; di Teater, saya meramu properti dari bahan terbatas hasilnya tetap rapi dan aman; di PKS, saya belajar berkomunikasi tegas tanpa mematikan suasana.</p>
+
+                            <p>Ketika menjalankan WeRe, saya belajar bahasa klien menerjemahkan teknis menjadi bahasa manfaat: "website ini membuat pelanggan bisa menemukan usaha Bapak/Ibu di Google, melihat daftar menu, dan menghubungi WhatsApp langsung."</p>
+
+                            <h3>📈 Pelajaran dari Kegagalan</h3>
+                            <p>Tidak semua lomba saya menangkan; FIKSI 2025 dan Infra Competition 2025 adalah contoh yang "nggak lolos". Justru dari sini saya menyadari tiga hal:</p>
+                            
+                            <div class="timeline-item">
+                                <h4>🎯 Ketepatan problem statement</h4>
+                                <p>Ide bisa menarik, tetapi bila masalah yang disasar kurang tajam atau terlalu luas, nilai inovasinya kabur.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>📝 Storytelling & Proof</h4>
+                                <p>Juri bukan sekadar menilai "apa" yang dibuat, tetapi juga "bagaimana" dan "seberapa terbukti". Uji pengguna, metric sederhana, atau tes kecil di lapangan sangat membantu.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <h4>⚡ Iterasi Cepat</h4>
+                                <p>Lebih baik rilis versi sederhana dan diperbaiki berkala daripada mengejar sempurna tapi terlambat.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 12: Visi Masa Depan -->
+                    <div class="slide">
+                        <h2 class="slide-title">Visi Masa Depan</h2>
+                        <div class="slide-content">
+                            <h3>🎓 Integrasi Teknologi & Pendidikan</h3>
+                            <p>Saya memiliki cita-cita melanjutkan studi ke Program Studi PGSD (Pendidikan Guru Sekolah Dasar) Universitas Pendidikan Ganesha (Undiksha). Sebagian orang heran: kenapa tidak Informatika murni? Bagi saya, pendidikan adalah multiplier effect; satu guru baik bisa menumbuhkan puluhan siswa yang cerdas, berkarakter, dan melek teknologi.</p>
+
+                            <h3>🚀 Visi Jangka Menengah</h3>
+                            <p>Mendirikan bimbel SD yang integratif menggabungkan materi sekolah dengan eksperimen sains sederhana, logika, dan literasi digital.</p>
+
+                            <h3>🌟 Visi Jangka Panjang</h3>
+                            <p>Terlibat pada inisiatif pendidikan berbasis komunitas: membangun laboratorium mini di sekolah-sekolah daerah, memberi pelatihan IoT pemula untuk guru, dan membuat paket kurikulum tematik yang bisa diadopsi sekolah dengan biaya terjangkau.</p>
+
+                            <h3>💡 Gagasan yang Ingin Dikembangkan</h3>
+                            <div class="skills-grid">
+                                <div class="skill-card">
+                                    <h4>📦 Kit IoT Hemat untuk SD</h4>
+                                    <p>Paket plug-and-play berisi board sederhana, beberapa sensor, dan panduan step-by-step berbahasa Indonesia.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4> Modul Logika Tanpa Coding</h4>
+                                    <p>Menggunakan kartu/papan permainan untuk memperkenalkan konsep urutan, percabangan, dan pengulangan.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4> One Person, One Plant versi sekolah</h4>
+                                    <p>Monitoring tanaman kelas yang mengajarkan sains, literasi data, dan tanggung jawab.</p>
+                                </div>
+                                <div class="skill-card">
+                                    <h4>🏆 Lomba Karya Mini</h4>
+                                    <p>Menumbuhkan budaya riset kecil-kecilan sejak dini di lingkungan sekolah.</p>
+                                </div>
+                            </div>
+
+                            <div class="quote-box">
+                                <p>Saya ingin membuktikan bahwa anak-anak desa pun bisa melek teknologi tanpa harus kehilangan kearifan lokal.</p>
+                            </div>
+
+                            <h3>🎯 Penutup</h3>
+                            <p>Di titik nol nanti, saya ingin menoleh ke belakang dan merasa: loop hidup saya meski sederhana pernah memberi arti. Dan sampai saat itu tiba, saya akan terus menuliskan baris berikutnya.</p>
+                            
+                            <p><strong>Jika Anda bertanya, "apa rencana besarnya?"</strong> jawaban jujur saya: menjadi guru yang akrab dengan teknologi yang bukan hanya mengajar, melainkan menyalakan rasa ingin tahu; bukan hanya memberi PR, melainkan mengajak bereksperimen; bukan hanya mengejar angka, melainkan menumbuhkan karakter.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 I Komang Parel. Semua hak cipta dilindungi.</p>
+            <p>Portfolio & Autobiografi - Perjalanan Seorang Pelajar Teknologi</p>
+        </div>
+    </footer>
+
+    <script>
+        class SlideNavigator {
+            constructor() {
+                this.currentSlide = 0;
+                this.totalSlides = 12;
+                this.slides = document.querySelectorAll('.slide');
+                this.navItems = document.querySelectorAll('.slide-nav-item');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.currentSlideSpan = document.getElementById('currentSlide');
+                this.totalSlidesSpan = document.getElementById('totalSlides');
+                
+                this.init();
+            }
+
+            init() {
+                // Set total slides
+                this.totalSlidesSpan.textContent = this.totalSlides;
+                
+                // Add event listeners
+                this.prevBtn.addEventListener('click', () => this.previousSlide());
+                this.nextBtn.addEventListener('click', () => this.nextSlide());
+                
+                // Add nav item click handlers
+                this.navItems.forEach((item, index) => {
+                    item.addEventListener('click', () => this.goToSlide(index));
+                });
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') this.previousSlide();
+                    if (e.key === 'ArrowRight') this.nextSlide();
+                });
+
+                // Initialize
+                this.updateSlide();
+            }
+
+            goToSlide(index) {
+                if (index < 0 || index >= this.totalSlides) return;
+                
+                this.currentSlide = index;
+                this.updateSlide();
+            }
+
+            nextSlide() {
+                this.goToSlide(this.currentSlide + 1);
+            }
+
+            previousSlide() {
+                this.goToSlide(this.currentSlide - 1);
+            }
+
+            updateSlide() {
+                // Update slides
+                this.slides.forEach((slide, index) => {
+                    slide.classList.toggle('active', index === this.currentSlide);
+                });
+
+                // Update navigation - both desktop and mobile
+                this.navItems.forEach((item, index) => {
+                    item.classList.toggle('active', index === this.currentSlide);
+                });
+
+                // Update controls
+                this.prevBtn.disabled = this.currentSlide === 0;
+                this.nextBtn.disabled = this.currentSlide === this.totalSlides - 1;
+                this.currentSlideSpan.textContent = this.currentSlide + 1;
+                
+                // Auto scroll to top of slide content on mobile
+                if (window.innerWidth <= 768) {
+                    const slideContainer = document.querySelector('.slides');
+                    if (slideContainer) {
+                        // Add slight delay to allow slide transition to complete
+                        setTimeout(() => {
+                            slideContainer.scrollIntoView({ 
+                                behavior: 'smooth', 
+                                block: 'start',
+                                // Add margin for sticky nav
+                                inline: 'nearest'
+                            });
+                        }, 100);
+                    }
+                }
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlideNavigator();
+        });
+
+        // Smooth scroll behavior for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add loading animation
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-in-out';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
